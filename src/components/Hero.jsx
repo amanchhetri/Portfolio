@@ -1,159 +1,155 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import {
+  animate,
   motion,
+  useMotionValue,
   useScroll,
+  useSpring,
   useTransform,
-  useReducedMotion,
 } from 'framer-motion';
-import { styles } from '../styles';
-import { fadeUp, blurReveal, stagger, EASE } from '../utils/motion';
-import AnimatedGrid from './fx/AnimatedGrid';
-import BeamsBackground from './fx/BeamsBackground';
-import Magnetic from './ui/Magnetic';
-import TextShimmer from './ui/TextShimmer';
-import Kicker from './ui/Kicker';
-import Typewriter from './ui/Typewriter';
-import Ghost from './treasure/Ghost';
+import { useReducedMotionPref } from '../lib/lenisContext';
+import { HeroView } from '../three/objects';
+import { Arrow, Check, HalftoneEdge } from './marks';
+
+// Where each ink plate sits when fully out of register (vw / degrees).
+const PLATES = [
+  { ink: 'var(--teal)', x: -5.4, y: -3.4, rx: 12, ry: -26, rz: -3, depth: 1 },
+  { ink: 'var(--pink)', x: 1.6, y: 1.8, rx: -7, ry: 9, rz: 1.5, depth: 0.5 },
+  { ink: 'var(--violet)', x: 5.8, y: 4.6, rx: 13, ry: 27, rz: 3.5, depth: 1.5 },
+];
+
+// One line at every size. Phones use Archivo's condensed width so the four
+// letters can stand much taller inside the narrow screen.
+const NAME_SIZE =
+  'whitespace-nowrap text-[41vw] [font-stretch:62%] tracking-[-0.02em] md:text-[24.4vw] md:[font-stretch:125%] md:tracking-[-0.035em]';
+
+function Name() {
+  return 'AMAN';
+}
+
+function Plate({ plate, reg, mx, my }) {
+  const x = useTransform([reg, mx], ([r, m]) => `${r * (plate.x + m * plate.depth * 1.3)}vw`);
+  const y = useTransform([reg, my], ([r, m]) => `${r * (plate.y + m * plate.depth)}vw`);
+  const rotateX = useTransform(reg, (r) => r * plate.rx);
+  const rotateY = useTransform(reg, (r) => r * plate.ry);
+  const rotateZ = useTransform(reg, (r) => r * plate.rz);
+  return (
+    <motion.div
+      aria-hidden="true"
+      className={`display absolute inset-0 select-none ${NAME_SIZE}`}
+      style={{
+        x,
+        y,
+        rotateX,
+        rotateY,
+        rotateZ,
+        transformPerspective: 1300,
+        color: plate.ink,
+        mixBlendMode: 'screen',
+      }}>
+      <Name />
+    </motion.div>
+  );
+}
 
 export default function Hero() {
-  const wrapperRef = useRef(null);
-  const reduced = useReducedMotion();
+  const ref = useRef(null);
+  const reduced = useReducedMotionPref();
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ['start start', 'end end'],
-  });
+  // 1 = fully out of register, 0 = in register. `intro` throws the plates
+  // further apart on load so they settle into their starting spread.
+  const intro = useMotionValue(reduced ? 0 : 1);
+  useEffect(() => {
+    if (reduced) {
+      intro.set(0);
+      return undefined;
+    }
+    const controls = animate(intro, 0, { duration: 1.3, delay: 0.15, ease: [0.16, 1, 0.3, 1] });
+    return () => controls.stop();
+  }, [intro, reduced]);
 
-  const contentOpacity = useTransform(
-    scrollYProgress,
-    reduced ? [0, 1] : [0, 0.45, 0.7],
-    reduced ? [1, 1] : [1, 1, 0],
+  const target = useTransform([p, intro], ([pv, iv]) =>
+    reduced ? 0 : Math.max(0, 1 - pv / 0.5) + iv * 1.6,
   );
-  const contentY = useTransform(
-    scrollYProgress,
-    [0, 0.7],
-    reduced ? [0, 0] : [0, -80],
-  );
-  const contentScale = useTransform(
-    scrollYProgress,
-    [0, 0.7],
-    reduced ? [1, 1] : [1, 0.94],
-  );
-  const beamsOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.4, 0.7, 1],
-    reduced ? [1, 1, 1, 1] : [1, 1.15, 0.7, 0.25],
-  );
-  const hintOpacity = useTransform(
-    scrollYProgress,
-    [0.55, 0.8],
-    reduced ? [0, 0] : [0, 1],
-  );
-  const hintY = useTransform(
-    scrollYProgress,
-    [0.55, 0.8],
-    reduced ? [0, 0] : [40, 0],
-  );
+  // Under-damped on purpose: the plates carry mass and overshoot into register.
+  const reg = useSpring(target, { stiffness: 95, damping: 11, mass: 1 });
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const mx = useSpring(pointerX, { stiffness: 60, damping: 16 });
+  const my = useSpring(pointerY, { stiffness: 60, damping: 16 });
+  useEffect(() => {
+    if (reduced) return undefined;
+    const onMove = (e) => {
+      pointerX.set((e.clientX / window.innerWidth) * 2 - 1);
+      pointerY.set((e.clientY / window.innerHeight) * 2 - 1);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, [pointerX, pointerY, reduced]);
+
+  const stamp = useTransform(reg, [0.12, 0.02], [0, 1], { clamp: true });
+  const stampScale = useTransform(reg, [0.12, 0.02], [1.5, 1], { clamp: true });
+  const floodHeight = useTransform(p, [0.6, 1], ['30vh', '104vh']);
+  const slipY = useTransform(p, [0, 1], [0, -44]);
+  const slipRotate = useTransform(p, [0, 0.6], [-3, 0]);
+  const slipOpacity = useTransform(p, [0.78, 0.95], [1, 0]);
+  const cue = useTransform(p, [0, 0.12], [1, 0]);
 
   return (
-    <section
-      ref={wrapperRef}
-      id="top"
-      className="relative h-[150vh]">
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden px-6 pt-24 sm:px-10 lg:px-12">
+    <section ref={ref} id="top" data-plate="0" data-tone="dark" className={reduced ? 'relative' : 'relative h-[230vh]'}>
+      <div className="sticky top-0 h-screen overflow-hidden">
+        {/* The violet flood that rises to become the next plate. */}
         <motion.div
-          style={{ opacity: beamsOpacity }}
-          className="absolute inset-0">
-          <AnimatedGrid />
-          <BeamsBackground />
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 bg-violet"
+          style={{ height: reduced ? '30vh' : floodHeight }}>
+          <HalftoneEdge ink="var(--violet)" flip className="absolute inset-x-0 bottom-full" />
         </motion.div>
 
-        <motion.div
-          style={{ y: contentY, scale: contentScale, opacity: contentOpacity }}
-          className="relative z-10 mx-auto w-full max-w-6xl"
-          variants={stagger(0.08, 0.2)}
-          initial="hidden"
-          animate="show">
-          <motion.div variants={fadeUp(0)}>
-            <Kicker number="01">Introduction</Kicker>
-          </motion.div>
-
-          <motion.h1
-            variants={blurReveal(0.1)}
-            className={`${styles.heroHeading} mt-6`}>
-            Hi, I&apos;m{' '}
-            <TextShimmer className="font-display">AMAN</TextShimmer>
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUp(0.25)}
-            className={`${styles.heroSub} mt-6 max-w-xl`}>
-            <Typewriter
-              words={[
-                'Frontend Developer',
-                'UI Engineer',
-                'React Specialist',
-                'Creative Coder',
-              ]}
-              className="text-text"
-            />
-            <br className="hidden sm:block" />
-            I build meaningful experiences.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUp(0.4)}
-            className="mt-10 flex flex-wrap items-center gap-4">
-            <Magnetic>
-              <a
-                href="#projects"
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent-gradient px-7 py-3 font-mono text-xs uppercase tracking-[0.25em] text-bg shadow-glow transition-shadow duration-500 hover:shadow-glow-cyan">
-                View Projects
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-              </a>
-            </Magnetic>
-
-            <Magnetic>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-7 py-3 font-mono text-xs uppercase tracking-[0.25em] text-text transition-colors duration-300 hover:bg-white/[0.06]">
-                Get in touch
-              </a>
-            </Magnetic>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          style={{ opacity: hintOpacity, y: hintY }}
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6">
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-accent-from">
-            {'// continue'}
-          </span>
-          <span className="mt-4 font-display text-3xl font-semibold text-text sm:text-5xl">
-            See what I&apos;ve built →
-          </span>
-        </motion.div>
-
-        <Ghost id="hero" className="absolute right-8 top-28 z-20" />
-
-        <motion.a
-          href="#about"
-          aria-label="Scroll to about"
-          style={{ opacity: contentOpacity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.1, duration: 0.6, ease: EASE }}>
-          <div className="flex h-12 w-7 items-start justify-center rounded-full border border-white/15 p-2">
-            <motion.span
-              className="block h-2 w-2 rounded-full bg-text"
-              animate={{ y: [0, 14, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            />
+        <div className="absolute inset-x-0 top-[19vh] flex justify-center md:top-[13vh]">
+          <div className="relative w-fit">
+            <h1 className={`display outline-type relative text-paper ${NAME_SIZE}`}>
+              <Name />
+              <span className="sr-only"> Chhetri, frontend developer</span>
+            </h1>
+            {PLATES.map((plate) => (
+              <Plate key={plate.ink} plate={plate} reg={reg} mx={mx} my={my} />
+            ))}
+            <motion.p
+              className="mark absolute -top-10 right-0 flex items-center gap-2 whitespace-nowrap border-2 border-paper bg-sheet px-3 py-2 font-bold text-paper md:-bottom-7 md:left-[46%] md:right-auto md:top-auto"
+              style={{ opacity: stamp, scale: stampScale, rotate: -5 }}>
+              <Check className="h-4 w-4 text-teal" />
+              In register
+            </motion.p>
           </div>
-        </motion.a>
+        </div>
+
+        <HeroView className="pointer-events-none absolute inset-0" />
+
+        <motion.div
+          className="absolute bottom-[10vh] left-[max(6vw,28px)] z-10 w-[min(78vw,30rem)] border-2 border-paper bg-sheet p-5 shadow-[10px_10px_0_var(--teal)] md:p-7"
+          style={{ y: slipY, rotate: slipRotate, opacity: slipOpacity }}>
+          <p className="display text-[clamp(1.5rem,2.7vw,2.5rem)]">Frontend developer.</p>
+          <p className="mt-4 max-w-[38ch] text-[0.95rem] text-paper/85">
+            Five years of shipped product at Zee, Lepton Maps and Tark. Scroll to pull the plates into register.
+          </p>
+          <a
+            href="#work"
+            className="mark mt-5 inline-flex items-center gap-2 bg-teal px-4 py-3 font-bold text-sheet transition-colors duration-200 hover:bg-paper">
+            See the work
+            <Arrow className="h-4 w-4 rotate-90" />
+          </a>
+        </motion.div>
+
+        <motion.p
+          aria-hidden="true"
+          className="mark absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-3 md:flex"
+          style={{ opacity: cue }}>
+          Scroll to register
+          <span className="block h-10 w-[2px] origin-top animate-[cue_1.8s_ease-in-out_infinite] bg-paper" />
+        </motion.p>
       </div>
     </section>
   );

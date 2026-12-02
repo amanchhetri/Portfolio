@@ -1,74 +1,117 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { services } from '../constants';
-import { styles } from '../styles';
-import { fadeUp, stagger } from '../utils/motion';
-import SectionWrapper from '../hoc/SectionWrapper';
-import Reveal from './ui/Reveal';
-import TiltCard from './ui/TiltCard';
-import GlowOnHover from './ui/GlowOnHover';
-import Kicker from './ui/Kicker';
-import Ghost from './treasure/Ghost';
+import { useReducedMotionPref } from '../lib/lenisContext';
+import { HalftoneEdge, Target } from './marks';
 
-function ServiceCard({ title, icon, index }) {
+const LINES = ['I build', 'product', 'interfaces', 'people use.'];
+
+// One line of the statement, laid down like an ink pass: a wipe from the left
+// with a pink plate that starts out of register and slides home.
+function PrintLine({ text, last }) {
+  const ref = useRef(null);
+  const reduced = useReducedMotionPref();
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 94%', 'start 48%'] });
+  const clipPath = useTransform(p, (v) => `inset(-12% ${100 - v * 100}% -12% 0)`);
+  const ghostX = useTransform(p, [0, 1], ['4.5vw', '0vw']);
+  const ghostOpacity = useTransform(p, [0.75, 1], [1, 0]);
+
+  if (reduced) {
+    return <span className={last ? 'block text-teal' : 'block'}>{text}</span>;
+  }
   return (
-    <motion.div variants={fadeUp(index * 0.06)}>
-      <GlowOnHover className="rounded-2xl">
-        <TiltCard className="glass relative h-full rounded-2xl p-6">
-          <div className="relative z-10 flex h-full flex-col items-start gap-5">
-            <div className="grid h-14 w-14 place-items-center rounded-xl bg-white/[0.03] ring-1 ring-white/10 shadow-glow">
-              <img
-                src={icon}
-                alt=""
-                width="28"
-                height="28"
-                loading="lazy"
-                decoding="async"
-                className="h-7 w-7 object-contain"
-              />
-            </div>
-            <h3 className="font-display text-lg font-semibold text-text">
-              {title}
-            </h3>
-          </div>
-        </TiltCard>
-      </GlowOnHover>
-    </motion.div>
+    <span ref={ref} className="relative block">
+      <motion.span aria-hidden="true" className="absolute inset-0 text-pink" style={{ x: ghostX, opacity: ghostOpacity, clipPath }}>
+        {text}
+      </motion.span>
+      <motion.span className={last ? 'relative block text-teal' : 'relative block'} style={{ clipPath }}>
+        {text}
+      </motion.span>
+    </span>
   );
 }
 
-function About() {
-  return (
-    <div className="relative grid grid-cols-1 gap-16 lg:grid-cols-5 lg:gap-12">
-      <Ghost id="about" className="absolute -top-2 right-0 z-10" />
-      <div className="lg:col-span-2">
-        <Reveal>
-          <Kicker number="02">About</Kicker>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 className={`${styles.heading} mt-4`}>Overview.</h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className={`${styles.body} mt-6 max-w-prose`}>
-            As a front-end developer, I build visually striking, responsive web applications with JavaScript, React.js, Next.js, and Redux — using Tailwind CSS, Material UI, and Framer Motion to craft seamless, memorable user experiences.
-          </p>
-          <p className={`${styles.body} mt-4 max-w-prose`}>
-            I work AI-first: leveraging modern AI tools to ship faster, cleaner, and more efficiently across the stack. Beyond using AI, I build with it — developing AI-powered products like video generation tools and other intelligent applications. I'm also experienced with interactive maps (Deck GL, Google Maps API) and REST APIs for rich, data-driven interfaces.
-          </p>
-        </Reveal>
-      </div>
+const FACTS = [
+  { n: '5', label: 'years' },
+  { n: '4', label: 'companies' },
+  { n: '5', label: 'live projects' },
+  { n: '12', label: 'tools' },
+];
 
+// The numbers, set as one giant line that the scroll drags sideways.
+function Ticker() {
+  const ref = useRef(null);
+  const reduced = useReducedMotionPref();
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const x = useTransform(p, [0, 1], ['4%', '-52%']);
+  const run = [...FACTS, ...FACTS];
+  return (
+    <div ref={ref} data-tone="dark" className="relative overflow-hidden bg-sheet pb-[9vh]">
+      <HalftoneEdge ink="var(--violet)" />
+      <p className="sr-only">Five years, four companies, five live projects, twelve tools.</p>
       <motion.div
-        variants={stagger(0.08)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-        className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-3">
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} {...service} index={index} />
+        aria-hidden="true"
+        className="display flex w-max items-center gap-[4vw] whitespace-nowrap pt-[7vh] text-[clamp(4rem,15vw,17rem)]"
+        style={{ x: reduced ? 0 : x }}>
+        {run.map((f, i) => (
+          <span key={i} className="flex items-center gap-[4vw]">
+            <span>
+              <span className="text-teal">{f.n}</span> <span className="outline-type text-paper">{f.label}</span>
+            </span>
+            <Target className="h-[0.42em] w-[0.42em] text-pink" />
+          </span>
         ))}
       </motion.div>
     </div>
   );
 }
 
-export default SectionWrapper(About, 'about');
+export default function About() {
+  return (
+    <>
+      <section
+        id="about"
+        data-plate="1"
+        data-tone="dark"
+        className="relative bg-violet px-[max(6vw,28px)] pb-[14vh] pt-[16vh] text-paper">
+        {/* A darker screen of dots bleeding in from the corner, so the flood is printed rather than filled. */}
+        <div
+          aria-hidden="true"
+          className="halftone pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_top_right,transparent_45%,black)]"
+          style={{ '--dot': 'var(--sheet)', '--cell': '12px', '--r': '46%' }}
+        />
+        <h2 className="display relative text-[clamp(2.2rem,9.4vw,11rem)]">
+          {LINES.map((text, i) => (
+            <PrintLine key={text} text={text} last={i === LINES.length - 1} />
+          ))}
+        </h2>
+
+        <div className="relative mt-[12vh] grid gap-x-10 gap-y-14 md:grid-cols-12">
+          <div className="space-y-5 text-[1.05rem] leading-[1.6] md:col-span-6">
+            <p className="max-w-[62ch]">
+              I build responsive web applications in JavaScript and TypeScript with React, Next.js and Redux,
+              styled with Tailwind CSS or Material UI and animated with Framer Motion.
+            </p>
+            <p className="max-w-[62ch]">
+              I work AI-first: I use AI tools to ship faster and cleaner, and I build with AI too, including video
+              generation products. I&apos;ve also built interactive maps with Deck GL and the Google Maps API, and
+              data-heavy interfaces on REST APIs.
+            </p>
+          </div>
+
+          <ul className="md:col-span-5 md:col-start-8">
+            {services.map((s) => (
+              <li
+                key={s.title}
+                className="flex flex-col gap-2 border-t-2 border-paper py-5 last:border-b-2">
+                <span className="display text-[clamp(1.5rem,2.6vw,2.4rem)]">{s.title}</span>
+                <span className="mark text-paper/90">{s.note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Ticker />
+    </>
+  );
+}

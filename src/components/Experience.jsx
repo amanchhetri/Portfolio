@@ -1,91 +1,67 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { experiences } from '../constants';
-import { styles } from '../styles';
-import { fadeUp, stagger } from '../utils/motion';
-import SectionWrapper from '../hoc/SectionWrapper';
-import Reveal from './ui/Reveal';
-import GlowOnHover from './ui/GlowOnHover';
-import Kicker from './ui/Kicker';
-import Ghost from './treasure/Ghost';
+import { useReducedMotionPref } from '../lib/lenisContext';
+import { RollerView } from '../three/objects';
 
-function ExperienceItem({ experience }) {
+// Most recent first.
+const ROLES = [...experiences].reverse();
+const short = (name) => name.replace(' Enterprises Limited', '');
+
+function Row({ role }) {
+  const ref = useRef(null);
+  const reduced = useReducedMotionPref();
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 96%', 'start 58%'] });
+  // The company name is printed twice; the violet plate slides into register.
+  const off = useSpring(useTransform(p, [0, 1], [1, 0]), { stiffness: 140, damping: 13 });
+  const gx = useTransform(off, (v) => `${v * 3.2}vw`);
+  const gy = useTransform(off, (v) => `${v * 1.2}vw`);
+  const ghost = useTransform(off, [0.04, 0], [1, 0], { clamp: true });
+  const name = short(role.company_name);
+
   return (
-    <motion.div
-      variants={fadeUp(0)}
-      className="relative pl-16 sm:pl-24">
-      <span className="absolute left-3 sm:left-7 top-3 grid h-6 w-6 -translate-x-1/2 place-items-center">
-        <span className="absolute inset-0 rounded-full bg-accent-gradient opacity-40 blur-md animate-pulse-glow" />
-        <span className="relative h-3 w-3 rounded-full bg-accent-gradient shadow-glow" />
-      </span>
-
-      <GlowOnHover className="rounded-2xl">
-        <div className="glass rounded-2xl p-6">
-          <div className="flex items-start gap-4">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/[0.04] ring-1 ring-white/10">
-              <img
-                src={experience.icon}
-                alt={experience.company_name}
-                width="28"
-                height="28"
-                loading="lazy"
-                decoding="async"
-                className="h-7 w-7 object-contain"
-              />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h3 className="font-display text-lg font-semibold text-text">
-                {experience.title}
-              </h3>
-              <p className="font-sans text-sm text-muted">
-                {experience.company_name}
-              </p>
-            </div>
-            <span className="hidden shrink-0 rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted sm:inline">
-              {experience.date}
-            </span>
-          </div>
-          <span className="mt-3 inline-block rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted sm:hidden">
-            {experience.date}
-          </span>
-        </div>
-      </GlowOnHover>
-    </motion.div>
-  );
-}
-
-function Experience() {
-  return (
-    <div className="relative">
-      <Ghost id="experience" className="absolute -top-2 right-0 z-10" />
-      <Reveal>
-        <Kicker number="05">Experience</Kicker>
-      </Reveal>
-      <Reveal delay={0.05}>
-        <h2 className={`${styles.heading} mt-4`}>Work Experience.</h2>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <p className={`${styles.body} mt-4 max-w-2xl`}>What I&apos;ve done so far.</p>
-      </Reveal>
-
-      <div className="relative mt-16">
-        <span className="absolute left-3 sm:left-7 top-2 bottom-2 w-px bg-gradient-to-b from-accent-from/60 via-white/10 to-accent-to/40" />
-        <motion.div
-          variants={stagger(0.12)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          className="flex flex-col gap-10">
-          {experiences.map((experience, i) => (
-            <ExperienceItem
-              key={`${experience.company_name}-${i}`}
-              experience={experience}
-              index={i}
-            />
-          ))}
-        </motion.div>
+    <li ref={ref} className="grid items-baseline gap-x-8 gap-y-3 border-t-[3px] border-sheet py-[5vh] md:grid-cols-12">
+      <p className="mark font-bold md:col-span-3">{role.date.replace(' - ', ' to ')}</p>
+      <div className="min-w-0 md:col-span-9">
+        <h3 className="display relative text-[clamp(1.15rem,3.8vw,4.3rem)] [text-wrap:balance]">
+          {!reduced && (
+            <motion.span aria-hidden="true" className="absolute inset-0 text-violet" style={{ x: gx, y: gy, opacity: ghost }}>
+              {name}
+            </motion.span>
+          )}
+          <span className="relative">{name}</span>
+        </h3>
+        <p className="mt-3 text-[1.05rem] font-semibold">
+          {role.title}
+          {name !== role.company_name && <span className="font-normal"> · {role.company_name}</span>}
+        </p>
       </div>
-    </div>
+    </li>
   );
 }
 
-export default SectionWrapper(Experience, 'experience');
+export default function Experience() {
+  return (
+    <section
+      id="experience"
+      data-plate="3"
+      data-tone="light"
+      className="relative bg-teal px-[max(6vw,28px)] pb-[16vh] pt-[16vh] text-sheet">
+      <h2 className="display text-[clamp(2.4rem,8.6vw,10rem)]">Experience</h2>
+
+      <ol className="mt-[9vh] pr-[21vw] md:pr-[18vw]">
+        {ROLES.map((role) => (
+          <Row key={role.company_name} role={role} />
+        ))}
+      </ol>
+
+      {/* An ink roller rides down the sheet as you scroll, laying a violet stripe behind it. */}
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-[2vw] top-0 w-[18vw] [overflow:clip] md:right-[4vw] md:w-[13vw]">
+        <div className="sticky top-[24vh] h-[36vh]">
+          <div className="absolute bottom-1/2 left-[11%] right-[11%] h-[600vh] bg-violet" />
+          <RollerView className="absolute inset-0" />
+        </div>
+      </div>
+    </section>
+  );
+}

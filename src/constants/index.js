@@ -1,29 +1,9 @@
 import {
-  frontend,
-  backend,
-  ux,
-  prototyping,
-  ai,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  git,
-  figma,
-  postgresql,
-  mongodb,
-  coverhunt,
-  kelhel,
-  microverse,
   soundboard,
   pictureyard,
   leptonmaps,
   cryptosky,
-  mentorstudents
+  mentorstudents,
 } from '../assets';
 
 export const navLinks = [
@@ -42,102 +22,70 @@ export const navLinks = [
 ];
 
 const services = [
-  {
-    title: 'Frontend Developer',
-    icon: frontend,
-  },
-  {
-    title: 'Backend Developer',
-    icon: backend,
-  },
-  {
-    title: 'UI/UX Design',
-    icon: ux,
-  },
-  {
-    title: 'AI Development',
-    icon: ai,
-  },
+  { title: 'Frontend', note: 'React, Next.js, Redux, TypeScript' },
+  { title: 'Backend', note: 'Node.js, REST APIs, PostgreSQL, MongoDB' },
+  { title: 'UI/UX', note: 'Figma through to production' },
+  { title: 'AI products', note: 'AI-powered tools, including video generation' },
 ];
 
 const technologies = [
   {
-    name: 'HTML 5',
-    icon: html,
+    name: 'HTML',
   },
   {
-    name: 'CSS 3',
-    icon: css,
+    name: 'CSS',
   },
   {
-    name: 'JavaScript',
-    icon: javascript,
+    name: 'JavaScript',
   },
   {
-    name: 'TypeScript',
-    icon: typescript,
+    name: 'TypeScript',
   },
   {
-    name: 'React JS',
-    icon: reactjs,
+    name: 'React',
   },
   {
-    name: 'Redux Toolkit',
-    icon: redux,
+    name: 'Redux',
   },
   {
-    name: 'Tailwind CSS',
-    icon: tailwind,
+    name: 'Tailwind',
   },
   {
-    name: 'Node JS',
-    icon: nodejs,
+    name: 'Node.js',
   },
   {
-    name: 'postgresql',
-    icon: postgresql,
+    name: 'PostgreSQL',
   },
   {
-    name: 'git',
-    icon: git,
+    name: 'Git',
   },
   {
-    name: 'figma',
-    icon: figma,
+    name: 'Figma',
   },
   {
-    name: 'mongodb',
-    icon: mongodb,
+    name: 'MongoDB',
   },
 ];
 
 const experiences = [
   {
     title: 'Software Engineer (MERN)',
-    company_name: 'TalkValley EdTech',
-    icon: coverhunt,
-    iconBg: '#333333',
+    company_name: 'TalkValley EdTech',
     date: 'Aug 2020 - Dec 2021',
   },
   {
     title: 'Software Engineer',
-    company_name: 'Tark Technologies',
-    icon: microverse,
-    iconBg: '#333333',
+    company_name: 'Tark Technologies',
     date: 'Jan 2022 - Dec 2022',
   },
   {
     title: 'Frontend Developer',
-    company_name: 'Lepton Software',
-    icon: kelhel,
-    iconBg: '#333333',
+    company_name: 'Lepton Software',
     date: 'Feb 2023 - Oct 2025',
   },
   {
     title: 'Frontend Developer',
-    company_name: 'Zee Entertainment Enterprises Limited',
-    icon: kelhel,
-    iconBg: '#333333',
+    company_name: 'Zee Entertainment Enterprises Limited',
     date: 'Dec 2025 - Present',
   },
 ];
@@ -147,7 +95,7 @@ const projects = [
     id: 'project-5',
     name: 'Lepton Maps',
     description:
-      'Our SaaS company specializes in providing a range of GeoIntelligence services',
+      'A GeoIntelligence SaaS platform for map and location data services.',
     tags: [
       {
         name: 'nextjs',
@@ -169,7 +117,8 @@ const projects = [
   {
     id: 'project-6',
     name: 'MentorStudents',
-    description: 'We help you empower your students to speak with college mentors and get insiders view on college programs of interest',
+    description:
+      'Connects students with college mentors for an insider view of the programmes they are considering.',
     tags: [
       {
         name: 'react',
@@ -191,7 +140,7 @@ const projects = [
   {
     id: 'project-4',
     name: 'Crypto Sky',
-    description: 'A website showcasing a comprehensive list of cryptocurrency coins along with their respective price graphs provides users with valuable insights and information about the cryptocurrency market.',
+    description: 'Cryptocurrency listings with a live price graph for every coin.',
     tags: [
       {
         name: 'react',
@@ -214,7 +163,7 @@ const projects = [
     id: 'project-2',
     name: 'SoundBoard',
     description:
-      'Sounds triggered by keystrokes using Paper.js and ReactHowler.',
+      'Sounds triggered by keystrokes, built with Paper.js and ReactHowler.',
     tags: [
       {
         name: 'react',
@@ -236,7 +185,7 @@ const projects = [
   {
     id: 'project-3',
     name: 'PictureYard',
-    description: 'A single-page application (SPA) built with React, featuring a collection of images, offers a dynamic and responsive user experience.',
+    description: 'A single-page image collection built with React.',
     tags: [
       {
         name: 'nextjs',
