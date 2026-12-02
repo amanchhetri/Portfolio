@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00.000Z",
+  "title": "Design System: Aman Chhetri Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "teal": {
+        "role": "primary",
+        "displayName": "Proof Teal",
+        "canonical": "#00e5c0",
+        "tonalRamp": ["oklch(18% 0.04 176)", "oklch(30% 0.07 176)", "oklch(44% 0.1 176)", "oklch(58% 0.13 176)", "oklch(72% 0.15 176)", "oklch(82% 0.16 176)", "oklch(90% 0.09 176)", "oklch(96% 0.04 176)"]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Hot Pink",
+        "canonical": "#ff48b0",
+        "tonalRamp": ["oklch(18% 0.06 350)", "oklch(30% 0.12 350)", "oklch(42% 0.17 350)", "oklch(54% 0.22 350)", "oklch(68% 0.25 350)", "oklch(78% 0.17 350)", "oklch(88% 0.09 350)", "oklch(95% 0.04 350)"]
+      },
+      "violet": {
+        "role": "tertiary",
+        "displayName": "Press Violet",
+        "canonical": "#4b3bff",
+        "tonalRamp": ["oklch(16% 0.08 272)", "oklch(26% 0.15 272)", "oklch(36% 0.22 272)", "oklch(46% 0.28 272)", "oklch(58% 0.22 272)", "oklch(70% 0.15 272)", "oklch(84% 0.08 272)", "oklch(94% 0.03 272)"]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Black Stock",
+        "canonical": "#0e0e12",
+        "tonalRamp": ["oklch(16% 0.008 285)", "oklch(26% 0.008 285)", "oklch(38% 0.008 285)", "oklch(50% 0.007 285)", "oklch(62% 0.006 285)", "oklch(74% 0.005 285)", "oklch(86% 0.004 285)", "oklch(95% 0.002 285)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#f2f2f2",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(28% 0 0)", "oklch(41% 0 0)", "oklch(54% 0 0)", "oklch(67% 0 0)", "oklch(80% 0 0)", "oklch(90% 0 0)", "oklch(96% 0 0)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name (24.4vw desktop, 45vw on phones in two lines) and the Contact headline (19vw). Uppercase." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings; each a fluid clamp sized to fill its line. Uppercase." },
+      "title": { "displayName": "Title", "purpose": "Names inside a section: services, projects, companies, the proof slip, swatch strips. Uppercase." },
+      "body": { "displayName": "Body", "purpose": "Archivo at normal width for reading copy, measures capped between 26ch and 62ch." },
+      "label": { "displayName": "Press mark", "purpose": "Martian Mono, uppercase, tabular numerals: nav, buttons, dates, captions, plate names, tags. 700 on controls and paper captions." }
+    },
+    "shadows": [
+      { "name": "offset-plate-slip", "value": "10px 10px 0 var(--teal)", "purpose": "Second ink plate behind the hero proof slip. Paper objects only." },
+      { "name": "offset-plate-sheet", "value": "14px 14px 0 var(--teal)", "purpose": "Second ink plate behind each project sheet; the ink rotates teal, pink, violet per sheet." }
+    ],
+    "motion": [
+      { "name": "spring-register", "value": "stiffness 95, damping 11, mass 1", "purpose": "Name plates travelling into register; under-damped so they overshoot and settle." },
+      { "name": "spring-ghost", "value": "stiffness 140, damping 13", "purpose": "Violet ghost plate behind a company name sliding home." },
+      { "name": "spring-fan", "value": "stiffness 110, damping 14", "purpose": "Swatch deck fanning open with the scroll." },
+      { "name": "spring-lift", "value": "stiffness 320, damping 20", "purpose": "A hovered swatch strip lifting 26px." },
+      { "name": "spring-pointer", "value": "stiffness 60, damping 16", "purpose": "Pointer parallax on the out-of-register plates." },
+      { "name": "ease-press", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Content swaps (380ms) and the load-in settle of the plates (1.3s after a 150ms delay)." },
+      { "name": "duration-control", "value": "200ms", "purpose": "Colour swap on buttons, nav items and links." },
+      { "name": "duration-chrome", "value": "300ms / 500ms", "purpose": "Crop marks changing tone / colour-bar patches inking in." },
+      { "name": "cue", "value": "1.8s ease-in-out infinite scaleY", "purpose": "The 2px scroll cue line under the hero, desktop only." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Pinned tracks collapse, plates start registered, deck is fully open, 3D objects hold still, transitions drop to 0.01ms." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "450px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Teal filled action in press-mark type. One per decision point.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Live site <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M6 18 18 6M8 6h10v10\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 9px; background: var(--teal); color: var(--sheet); padding: 13.5px 18px; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11.52px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 200ms; } .ds-btn-primary svg { width: 18px; height: 18px; } .ds-btn-primary:hover { background: var(--paper); } .ds-btn-primary:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on black stock: 2px paper rule, inverts on hover.",
+      "html": "<div class=\"ds-btn-outline-wrap\"><a class=\"ds-btn-outline\" href=\"#\">Code <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M6 18 18 6M8 6h10v10\"/></svg></a></div>",
+      "css": ".ds-btn-outline-wrap { background: var(--sheet); padding: 20px; display: inline-block; } .ds-btn-outline { display: inline-flex; align-items: center; gap: 9px; border: 2px solid var(--paper); color: var(--paper); padding: 13.5px 18px; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11.52px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 200ms, color 200ms; } .ds-btn-outline svg { width: 18px; height: 18px; } .ds-btn-outline:hover { background: var(--paper); color: var(--sheet); } .ds-btn-outline:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }"
+    },
+    {
+      "name": "Outline Button on Ink",
+      "kind": "button",
+      "refersTo": "button-outline-on-ink",
+      "description": "Social link on the pink flood: 2px stock rule, fills with stock and takes the flood ink on hover.",
+      "html": "<div class=\"ds-btn-ink-wrap\"><a class=\"ds-btn-ink\" href=\"#\">GitHub <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M6 18 18 6M8 6h10v10\"/></svg></a></div>",
+      "css": ".ds-btn-ink-wrap { background: var(--pink); padding: 20px; display: inline-block; } .ds-btn-ink { display: inline-flex; align-items: center; gap: 9px; border: 2px solid var(--sheet); color: var(--sheet); padding: 13.5px 18px; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11.52px; font-weight: 700; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 200ms, color 200ms; } .ds-btn-ink svg { width: 18px; height: 18px; } .ds-btn-ink:hover { background: var(--sheet); color: var(--pink); } .ds-btn-ink:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }"
+    },
+    {
+      "name": "Section Nav",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Fixed top-right nav on a slug of black stock; hover and the current section invert to paper.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Sections\"><a href=\"#\" aria-current=\"true\">Work</a><a href=\"#\">Experience</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: inline-flex; background: var(--sheet); color: var(--paper); } .ds-nav a { display: block; padding: 17.1px 18px; color: inherit; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11.52px; font-weight: 400; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background-color 200ms, color 200ms; } .ds-nav a:hover, .ds-nav a[aria-current] { background: var(--paper); color: var(--sheet); } .ds-nav a[aria-current] { font-weight: 700; } .ds-nav a:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }"
+    },
+    {
+      "name": "Colour Bar and Plate Counter",
+      "kind": "custom",
+      "refersTo": "nav-item",
+      "description": "Bottom press furniture: one ink patch per plate, filled as each section is reached, beside the plate counter and registration target.",
+      "html": "<div class=\"ds-furniture\"><ol class=\"ds-bar\" aria-hidden=\"true\"><li style=\"background:var(--paper)\"></li><li style=\"background:var(--violet)\"></li><li style=\"background:var(--teal)\"></li><li></li><li></li><li></li></ol><div class=\"ds-counter\"><span class=\"ds-counter-num\">03<span>/06</span></span><span class=\"ds-counter-name\">Work</span><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"9\"/><path d=\"M16 0v32M0 16h32\"/></svg></div></div>",
+      "css": ".ds-furniture { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; background: var(--violet); padding: 24px; } .ds-bar { display: flex; gap: 3px; padding: 6px; margin: 0; list-style: none; background: var(--sheet); } .ds-bar li { width: 32px; height: 16px; border: 1px solid var(--paper); transition: background-color 500ms; } .ds-counter { display: flex; align-items: center; gap: 12px; padding: 4px 8px 4px 12px; background: var(--sheet); color: var(--paper); } .ds-counter-num { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 36px; line-height: 1; letter-spacing: -0.035em; } .ds-counter-num span { color: color-mix(in srgb, var(--paper) 60%, transparent); } .ds-counter-name { font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11.52px; letter-spacing: 0.08em; text-transform: uppercase; } .ds-counter svg { width: 24px; height: 24px; transition: transform 600ms; } .ds-counter:hover svg { transform: rotate(90deg); }"
+    },
+    {
+      "name": "Proof Slip",
+      "kind": "card",
+      "refersTo": "proof-slip",
+      "description": "Paper object on the stock: bordered black panel with a teal offset plate, carrying a title line, one paragraph and one primary button.",
+      "html": "<div class=\"ds-slip-wrap\"><div class=\"ds-slip\"><p class=\"ds-slip-title\">Frontend developer.</p><p class=\"ds-slip-body\">Five years of shipped product at Zee, Lepton Maps and Tark.</p><a class=\"ds-slip-btn\" href=\"#\">See the work</a></div></div>",
+      "css": ".ds-slip-wrap { background: var(--violet); padding: 32px 40px 44px 32px; } .ds-slip { width: min(78vw, 480px); background: var(--sheet); color: var(--paper); border: 2px solid var(--paper); padding: 31.5px; box-shadow: 10px 10px 0 var(--teal); transform: rotate(-3deg); transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-slip:hover { transform: rotate(0deg); } .ds-slip-title { margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(27px, 2.7vw, 45px); line-height: 0.84; letter-spacing: -0.035em; text-transform: uppercase; } .ds-slip-body { margin: 18px 0 0; max-width: 38ch; font-family: 'Archivo', system-ui, sans-serif; font-size: 17.1px; line-height: 1.55; color: color-mix(in srgb, var(--paper) 85%, transparent); } .ds-slip-btn { display: inline-flex; margin-top: 22.5px; background: var(--teal); color: var(--sheet); padding: 13.5px 18px; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11.52px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background-color 200ms; } .ds-slip-btn:hover { background: var(--paper); } .ds-slip-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }"
+    },
+    {
+      "name": "Project Sheet",
+      "kind": "card",
+      "refersTo": "sheet-caption",
+      "description": "A printed sheet in the work pile: bordered image area, paper caption strip with sheet number and hostname, offset plate in the sheet's ink. Lower sheets print in one ink through a dot screen.",
+      "html": "<div class=\"ds-sheet-wrap\"><div class=\"ds-sheet\"><div class=\"ds-sheet-img\"><div class=\"ds-sheet-screen\"></div></div><p class=\"ds-sheet-cap\"><span>Sheet 02/05</span><span>example.vercel.app</span></p></div></div>",
+      "css": ".ds-sheet-wrap { background: var(--sheet); padding: 28px 44px 44px 28px; } .ds-sheet { position: relative; width: 360px; max-width: 100%; aspect-ratio: 16 / 10; background: var(--sheet); border: 2px solid var(--paper); box-shadow: 14px 14px 0 var(--pink); } .ds-sheet-img { position: absolute; inset: 0 0 40.5px 0; overflow: hidden; background: var(--pink); } .ds-sheet-screen { position: absolute; inset: 0; opacity: 0.6; background-image: radial-gradient(circle at center, var(--sheet) 38%, transparent 44%); background-size: 6px 6px; transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-sheet:hover .ds-sheet-screen { opacity: 0; } .ds-sheet-cap { position: absolute; left: 0; right: 0; bottom: 0; height: 40.5px; margin: 0; padding: 0 13.5px; display: flex; align-items: center; justify-content: space-between; background: var(--paper); color: var(--sheet); font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11.52px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Flood with Halftone Edge",
+      "kind": "custom",
+      "refersTo": "proof-slip",
+      "description": "How an ink flood meets black stock: five 14px rows of dots shrinking from 96% to 24% of the cell.",
+      "html": "<div class=\"ds-flood\"><div class=\"ds-flood-edge\"><i style=\"--r:24%\"></i><i style=\"--r:40%\"></i><i style=\"--r:58%\"></i><i style=\"--r:76%\"></i><i style=\"--r:96%\"></i></div><div class=\"ds-flood-body\">Experience</div></div>",
+      "css": ".ds-flood { background: var(--sheet); padding-top: 24px; } .ds-flood-edge i { display: block; height: 14px; background-image: radial-gradient(circle at center, var(--teal) var(--r), transparent calc(var(--r) + 6%)); background-size: 14px 14px; } .ds-flood-body { background: var(--teal); color: var(--sheet); padding: 28px; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 56px; line-height: 0.84; letter-spacing: -0.035em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Swatch Strip",
+      "kind": "custom",
+      "refersTo": "swatch-strip",
+      "description": "One strip of the fan deck: flat swatch, 2px stock border, press-mark number, vertical title. Lifts 26px on hover.",
+      "html": "<ul class=\"ds-deck\"><li class=\"ds-strip\" style=\"background:var(--teal);color:var(--sheet)\"><span>01</span><b>React</b></li><li class=\"ds-strip\" style=\"background:var(--pink);color:var(--sheet)\"><span>02</span><b>TypeScript</b></li><li class=\"ds-strip\" style=\"background:var(--violet);color:var(--paper)\"><span>03</span><b>Tailwind</b></li><li class=\"ds-strip\" style=\"background:var(--paper);color:var(--sheet)\"><span>04</span><b>Node</b></li></ul>",
+      "css": ".ds-deck { display: flex; margin: 0; padding: 40px 24px 0; list-style: none; background: var(--sheet); } .ds-strip { display: flex; flex-direction: column; align-items: flex-start; gap: 13.5px; width: 96px; height: 260px; padding: 18px 0 0 0.55em; border: 2px solid var(--sheet); transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-strip:hover { transform: translateY(-26px); } .ds-strip span { font-family: 'Martian Mono', ui-monospace, monospace; font-size: 11.52px; font-weight: 700; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; } .ds-strip b { writing-mode: vertical-rl; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(13px, 1.45vw, 25px); line-height: 0.84; letter-spacing: -0.035em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Name Plates",
+      "kind": "custom",
+      "refersTo": "proof-slip",
+      "description": "Signature: an outline plate plus teal, pink and violet plates blended with screen. Out of register at rest in this tile; hover pulls them into register and the overlap turns near-white.",
+      "html": "<div class=\"ds-plates\"><span class=\"ds-plate ds-plate-outline\">AMAN</span><span class=\"ds-plate ds-plate-teal\" aria-hidden=\"true\">AMAN</span><span class=\"ds-plate ds-plate-pink\" aria-hidden=\"true\">AMAN</span><span class=\"ds-plate ds-plate-violet\" aria-hidden=\"true\">AMAN</span></div>",
+      "css": ".ds-plates { position: relative; display: inline-block; background: var(--sheet); padding: 40px 48px; isolation: isolate; } .ds-plate { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 125%; font-weight: 900; font-size: 96px; line-height: 0.84; letter-spacing: -0.035em; text-transform: uppercase; } .ds-plate-outline { position: relative; color: var(--paper); -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px currentColor; } .ds-plate-teal, .ds-plate-pink, .ds-plate-violet { position: absolute; left: 48px; top: 40px; mix-blend-mode: screen; transition: transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-plate-teal { color: var(--teal); transform: perspective(1300px) translate(-20px, -12px) rotateX(12deg) rotateY(-26deg) rotateZ(-3deg); } .ds-plate-pink { color: var(--pink); transform: perspective(1300px) translate(6px, 7px) rotateX(-7deg) rotateY(9deg) rotateZ(1.5deg); } .ds-plate-violet { color: var(--violet); transform: perspective(1300px) translate(22px, 17px) rotateX(13deg) rotateY(27deg) rotateZ(3.5deg); } .ds-plates:hover .ds-plate-teal, .ds-plates:hover .ds-plate-pink, .ds-plates:hover .ds-plate-violet { transform: perspective(1300px) translate(0, 0); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Press Proof",
+    "overview": "The page is a single press sheet on the proofing table, printed in the ink set \"Riso Night\": three light-emitting inks on near-black stock. Nothing is decorated; things are printed. Colour arrives as a flood of one ink, tone arrives as halftone dots, and emphasis arrives as a plate sliding into register. The scroll is the press: it pulls plates into line, peels sheets off a pile, fans a swatch deck open and drags a roller down the page.\n\nThe system is loud and dense in type and sparse in parts. Five colours, two typefaces, one corner radius (none), one border weight family, and one family of ornament (the printer's own marks). Display type runs to the full width of the viewport; body copy stays small, plain and short beside it. Every 3D object is shaded by the same halftone screen as the flat page, so the WebGL layer and the DOM read as one printed surface.\n\nDepth is physical, not atmospheric: sheets lie on the stock, plates float above it in perspective, a roller rides over it. There is no blur, no glow, no gradient fill and no translucency anywhere in the build.",
+    "keyCharacteristics": [
+      "Near-black stock, three inks, one paper white. No tints, no extra greys.",
+      "Whole sections flood with a single ink, and their edges break up into halftone dots rather than fading.",
+      "Archivo at its widest (125%) and heaviest (900), uppercase, set tight, as the only display voice.",
+      "Martian Mono at 0.64rem for press marks: measurements, plate numbers, captions, controls.",
+      "Square corners and 2px rules throughout.",
+      "Fixed press furniture frames every state: crop marks, a slugged nav, a colour bar, a plate counter, a registration target.",
+      "Motion is under-damped spring travel into register; reduced motion lays every pinned sequence out flat."
+    ],
+    "rules": [
+      { "name": "The Three Inks Rule", "body": "Every colour on the page is one of the five tokens at full strength. A new hue, a tint or a gradient is a fourth ink, and this press has three.", "section": "colors" },
+      { "name": "The Flood Rule", "body": "An ink that carries a section covers the whole section, edge to edge. Text on a flood is Black Stock on teal and pink, Paper White on violet. Ink text on ink ground appears only at display size (teal on violet).", "section": "colors" },
+      { "name": "The Violet Is Not Small Text Rule", "body": "Press Violet on Black Stock measures about 3:1. It may print display-size type and floods; it never sets body copy or marks on the stock.", "section": "colors" },
+      { "name": "The Two Ends Rule", "body": "Archivo appears at 125% / 900 or at 100% / 400–600. Nothing in between, and no third family.", "section": "typography" },
+      { "name": "The Outline Plate Rule", "body": "Outline type (transparent fill, 1.5px stroke in the current colour) marks the unprinted plate: the name before the inks land, and the unit words beside teal numerals in the ticker. It is never a hover state or a generic emphasis.", "section": "typography" },
+      { "name": "The Marks Are Measurements Rule", "body": "Martian Mono sets what a press sheet would actually carry in its margins and what a visitor operates: controls, dates, counts, captions, hostnames. It is at its floor size; never set it smaller than 0.64rem.", "section": "typography" },
+      { "name": "The Bleed Rule", "body": "Floods, halftone edges and display type reach the viewport edge. Only reading copy and controls respect the gutter.", "section": "layout" },
+      { "name": "The Offset Plate Rule", "body": "The hard offset is a second ink plate showing behind a sheet of paper lying on the stock: zero blur, full-strength ink, down and to the right. It belongs only to those paper objects (the slip, the project sheets), each of which also carries a 2px Paper White border. Buttons, nav, chips, strips and text blocks never take it.", "section": "elevation" },
+      { "name": "The No Atmosphere Rule", "body": "No blur radius, no backdrop filter, no translucent panel, no glow. If something needs separating from what is behind it, give it a slug of stock or a rule.", "section": "elevation" },
+      { "name": "The Dots Carry Tone Rule", "body": "Any transition from ink to stock, any shading on a 3D form and any dimmed image is made of dots. The flood edge is five 14px rows of dots shrinking from 96% to 24% of the cell; the stock itself carries a 7%-opacity paper dot screen on a 14px cell; unprinted project shots sit under a 6px screen in one ink.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do build every surface from the five tokens at full strength, and let a section commit to one ink edge to edge.",
+      "Do end a flood with the five-row halftone edge (14px cell, 96% to 24%) rather than a straight cut where it meets black stock.",
+      "Do set every heading in Archivo 900 at 125% width, uppercase, line-height 0.84, tracking -0.035em, sized with a fluid clamp to fill its line.",
+      "Do put any fixed or overlapping mark on its own Black Stock slug so it reads over every flood and object.",
+      "Do keep corners square and rules at 2px (3px for row rules on teal).",
+      "Do shade 3D forms with the halftone shader in a base-and-ink pair from the palette, on the shared fixed canvas.",
+      "Do drive movement from scroll with springs that overshoot into place, and provide a flat, fully readable layout under `prefers-reduced-motion`.",
+      "Do use Black Stock text on teal, pink and paper, and Paper White text on violet and stock.",
+      "Do keep the focus ring visible: 3px solid, 4px offset."
+    ],
+    "donts": [
+      "Don't add blur, glow, backdrop filters, translucent panels or gradient fills; the previous dark-glow portfolio was replaced by this world.",
+      "Don't introduce a fourth ink, a tint, or a grey other than Paper White at 60, 85 or 90% on stock.",
+      "Don't round a corner. The rivet is the only circle outside dots, targets and 3D forms.",
+      "Don't put the Offset Plate on a button, nav item, strip or text block; it belongs to paper sheets lying on the stock.",
+      "Don't set body copy or marks in Press Violet on Black Stock.",
+      "Don't use outline type as decoration or hover; it means \"plate not yet printed\".",
+      "Don't set Archivo at an in-between width or weight, or bring in another display family.",
+      "Don't animate a control's position or size on hover; controls swap colour only.",
+      "Don't fade a flood out with opacity or a soft gradient; break it into dots."
+    ]
+  }
+}

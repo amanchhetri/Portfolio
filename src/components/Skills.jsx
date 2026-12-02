@@ -1,96 +1,75 @@
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { technologies } from '../constants';
-import { styles } from '../styles';
-import { fadeUp, stagger } from '../utils/motion';
-import SectionWrapper from '../hoc/SectionWrapper';
-import Reveal from './ui/Reveal';
-import GlowOnHover from './ui/GlowOnHover';
-import Kicker from './ui/Kicker';
-import Ghost from './treasure/Ghost';
+import { useReducedMotionPref } from '../lib/lenisContext';
+import { cn } from '../lib/cn';
+import { Stock } from './marks';
 
-function Marquee({ items }) {
-  const doubled = [...items, ...items];
+const N = technologies.length;
+const MID = (N - 1) / 2;
+const SWATCHES = [
+  'bg-teal text-sheet',
+  'bg-pink text-sheet',
+  'bg-violet text-paper',
+  'bg-paper text-sheet',
+];
+const pad = (n) => String(n).padStart(2, '0');
+
+// One strip of the fan deck. All strips share a pivot at the bottom rivet.
+function Strip({ tech, index, open, step }) {
+  const rotate = useTransform(open, (v) => (index - MID) * step * v);
   return (
-    <div
-      className="relative w-full overflow-hidden py-10"
-      style={{
-        maskImage:
-          'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-        WebkitMaskImage:
-          'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-      }}>
-      <div className="flex w-max animate-marquee gap-14 hover:[animation-play-state:paused]">
-        {doubled.map((tech, i) => (
-          <div
-            key={`${tech.name}-${i}`}
-            className="flex shrink-0 items-center gap-4">
-            <img
-              src={tech.icon}
-              alt=""
-              width="36"
-              height="36"
-              loading="lazy"
-              decoding="async"
-              className="h-9 w-9 object-contain opacity-80"
-            />
-            <span className="font-mono text-sm uppercase tracking-widest text-muted">
-              {tech.name}
-            </span>
-          </div>
-        ))}
+    <motion.li
+      className={cn(
+        'absolute bottom-0 left-1/2 flex h-full w-[var(--strip)] origin-bottom flex-col items-start gap-3 border-2 border-sheet pl-[0.3em] pt-4 md:pl-[0.55em]',
+        SWATCHES[index % SWATCHES.length],
+      )}
+      style={{ rotate, marginLeft: 'calc(var(--strip) / -2)', zIndex: index }}
+      whileHover={{ y: -26 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 20 }}>
+      <span className="mark font-bold">{pad(index + 1)}</span>
+      <span className="display text-[clamp(0.72rem,1.45vw,1.4rem)] [writing-mode:vertical-rl]">{tech.name}</span>
+    </motion.li>
+  );
+}
+
+export default function Skills() {
+  const ref = useRef(null);
+  const reduced = useReducedMotionPref();
+  const [narrow] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const openRaw = useTransform(p, [0.04, 0.72], [0, 1], { clamp: true });
+  const openSpring = useSpring(openRaw, { stiffness: 110, damping: 14 });
+  const titleX = useTransform(p, [0, 1], ['0vw', '-4vw']);
+  const fullyOpen = useMotionValue(1);
+  const step = narrow ? 4.3 : 10.5;
+
+  return (
+    <section
+      ref={ref}
+      id="skills"
+      data-plate="4"
+      data-tone="dark"
+      className={cn('relative bg-sheet text-paper', !reduced && 'h-[230vh]')}>
+      <Stock />
+      <div className="sticky top-0 flex h-screen flex-col overflow-hidden px-[max(6vw,28px)] pt-[13vh]">
+        <motion.h2 className="display whitespace-nowrap text-[clamp(3rem,14vw,16rem)]" style={{ x: reduced ? 0 : titleX }}>
+          Toolkit
+        </motion.h2>
+        <p className="mt-5 max-w-[26ch] text-[1rem] text-paper/90">
+          Twelve tools I reach for most. Scroll to fan the deck open.
+        </p>
+
+        <ul
+          className="absolute bottom-[12vh] left-0 h-[min(44vh,380px)] w-full md:h-[min(58vh,560px)]"
+          style={{ '--strip': narrow ? '12.5vw' : 'clamp(74px, 7.4vw, 118px)' }}>
+          {technologies.map((tech, i) => (
+            <Strip key={tech.name} tech={tech} index={i} open={reduced ? fullyOpen : openSpring} step={step} />
+          ))}
+          {/* The rivet the deck turns on. */}
+          <li aria-hidden="true" className="absolute bottom-3 left-1/2 z-20 h-5 w-5 -translate-x-1/2 rounded-full border-[5px] border-sheet bg-paper" />
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }
-
-function TechCard({ tech, index }) {
-  return (
-    <motion.div variants={fadeUp(index * 0.04)}>
-      <GlowOnHover className="rounded-xl">
-        <div className="glass flex items-center gap-4 rounded-xl p-4 transition-transform duration-300 hover:-translate-y-1">
-          <div className="grid h-10 w-10 place-items-center rounded-lg bg-white/[0.03] ring-1 ring-white/10">
-            <img
-              src={tech.icon}
-              alt=""
-              width="24"
-              height="24"
-              loading="lazy"
-              decoding="async"
-              className="h-6 w-6 object-contain"
-            />
-          </div>
-          <span className="font-sans text-sm text-text">{tech.name}</span>
-        </div>
-      </GlowOnHover>
-    </motion.div>
-  );
-}
-
-function Skills() {
-  return (
-    <div className="relative">
-      <Ghost id="skills" className="absolute bottom-2 right-2 z-10" />
-      <Reveal>
-        <Kicker number="03">Skills</Kicker>
-      </Reveal>
-      <Reveal delay={0.05}>
-        <h2 className={`${styles.heading} mt-4`}>Technologies.</h2>
-      </Reveal>
-
-      <Marquee items={technologies} />
-
-      <motion.div
-        variants={stagger(0.04)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        {technologies.map((tech, i) => (
-          <TechCard key={tech.name} tech={tech} index={i} />
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
-export default SectionWrapper(Skills, 'skills');

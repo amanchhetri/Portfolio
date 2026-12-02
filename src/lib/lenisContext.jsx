@@ -15,8 +15,17 @@ export function LenisProvider({ children }) {
   const lenisRef = useRef(null);
   const progressRef = useRef(0);
   const listenersRef = useRef(new Set());
-  const [enhanced, setEnhanced] = useState(false);
-  const [reduced, setReduced] = useState(false);
+  // Read the flags synchronously so consumers that build expensive resources
+  // off them (ParticleScene) don't init once with defaults and again for real.
+  const [enhanced, setEnhanced] = useState(
+    () =>
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      window.matchMedia('(min-width: 1024px) and (hover: hover)').matches &&
+      (navigator.hardwareConcurrency || 8) >= 4,
+  );
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
 
   useEffect(() => {
     const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -114,6 +123,19 @@ export function useLenisProgress() {
     () => progressRef.current,
     () => 0,
   );
+}
+
+// Stable getter for the current scroll offset in px. Reads the live Lenis
+// instance (its eased value) and falls back to window.scrollY when Lenis is
+// off or paused (reduced motion). Meant to be polled from a rAF loop.
+export function useScrollSource() {
+  const ctx = useContext(LenisContext);
+  if (!ctx) throw new Error('useScrollSource must be used inside <LenisProvider>');
+  const { lenisRef } = ctx;
+  return useCallback(() => {
+    const lenis = lenisRef.current;
+    return lenis && !lenis.isStopped ? lenis.scroll : window.scrollY;
+  }, [lenisRef]);
 }
 
 export function useEnhanced() {

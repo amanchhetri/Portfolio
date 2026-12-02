@@ -1,58 +1,86 @@
-import { styles } from '../styles';
-import SectionWrapper from '../hoc/SectionWrapper';
-import Reveal from './ui/Reveal';
-import Magnetic from './ui/Magnetic';
-import Kicker from './ui/Kicker';
-import { SOCIALS } from './icons/Socials';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useReducedMotionPref } from '../lib/lenisContext';
+import { BallsView } from '../three/objects';
+import { Arrow, HalftoneEdge } from './marks';
 
-function Contact() {
+const EMAIL = 'gattiflab@gmail.com';
+const SOCIALS = [
+  { name: 'GitHub', href: 'https://github.com/amanchhetri' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/aman-chhetri/' },
+  { name: 'LeetCode', href: 'https://leetcode.com/u/gattiflab/' },
+];
+
+// A headline line that rises out of its own baseline as the section arrives.
+function Rise({ children, p, from, to }) {
+  const reduced = useReducedMotionPref();
+  const y = useTransform(p, [from, to], ['108%', '0%'], { clamp: true });
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      <Reveal>
-        <Kicker number="06">Get in touch</Kicker>
-      </Reveal>
-      <Reveal delay={0.05}>
-        <h2 className={`${styles.heading} mt-4`}>Let&apos;s build something.</h2>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <p className={`${styles.body} mx-auto mt-6 max-w-lg`}>
-          Have an idea, role, or project in mind? Drop me a line — I&apos;m usually quick to reply.
+    <span className="block overflow-hidden pb-[0.06em]">
+      <motion.span className="block" style={{ y: reduced ? 0 : y }}>
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+export default function Contact() {
+  const ref = useRef(null);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 90%', 'start 15%'] });
+
+  return (
+    <>
+      <div data-tone="dark" className="bg-sheet">
+        <HalftoneEdge ink="var(--pink)" flip />
+      </div>
+      <section
+        ref={ref}
+        id="contact"
+        data-plate="5"
+        data-tone="light"
+        className="relative overflow-hidden bg-pink px-[max(6vw,28px)] pb-[16vh] pt-[14vh] text-sheet">
+        <BallsView className="pointer-events-none absolute right-0 top-[3vh] h-[30vh] w-[44vw] md:top-[11vh] md:h-[60vh] md:w-[42vw]" />
+
+        <h2 className="display relative text-[19vw]">
+          <Rise p={p} from={0} to={0.7}>
+            Let&apos;s
+          </Rise>
+          <Rise p={p} from={0.2} to={1}>
+            talk.
+          </Rise>
+        </h2>
+
+        <p className="mt-[6vh] max-w-[44ch] text-[1.1rem] font-medium">
+          Have an idea, a role, or a project in mind? Send me a line. I&apos;m usually quick to reply.
         </p>
-      </Reveal>
 
-      <Reveal delay={0.2}>
-        <div className="mt-12 flex justify-center">
-          <Magnetic>
-            <a
-              href="mailto:gattiflab@gmail.com"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-accent-gradient px-10 py-4 font-mono text-xs uppercase tracking-[0.3em] text-bg shadow-glow transition-shadow duration-500 hover:shadow-glow-cyan">
-              Email me
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </a>
-          </Magnetic>
-        </div>
-      </Reveal>
+        <a
+          href={`mailto:${EMAIL}`}
+          className="group mt-[5vh] inline-flex max-w-full items-center gap-[0.3em] border-b-[0.1em] border-sheet pb-[0.08em] text-[clamp(1.25rem,5.2vw,5.5rem)] font-black leading-none tracking-[-0.03em] transition-colors duration-200 [font-stretch:125%] hover:bg-sheet hover:text-pink">
+          <span className="truncate">{EMAIL}</span>
+          <Arrow className="h-[0.7em] w-[0.7em] shrink-0 transition-transform duration-300 group-hover:translate-x-[0.12em] group-hover:-translate-y-[0.12em]" />
+        </a>
 
-      <Reveal delay={0.3}>
-        <ul className="mt-10 flex justify-center gap-5">
-          {SOCIALS.map(({ name, href, Icon }) => (
-            <li key={name}>
+        <ul className="mt-[7vh] flex flex-wrap gap-3">
+          {SOCIALS.map((s) => (
+            <li key={s.name}>
               <a
-                href={href}
-                target={href.startsWith('mailto:') ? undefined : '_blank'}
+                href={s.href}
+                target="_blank"
                 rel="noreferrer"
-                aria-label={name}
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.02] text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:text-text">
-                <Icon />
+                className="mark inline-flex items-center gap-2 border-2 border-sheet px-4 py-3 font-bold transition-colors duration-200 hover:bg-sheet hover:text-pink">
+                {s.name}
+                <Arrow className="h-4 w-4" />
               </a>
             </li>
           ))}
         </ul>
-      </Reveal>
-    </div>
+      </section>
+
+      <footer data-tone="dark" className="mark flex flex-wrap justify-between gap-x-8 gap-y-2 bg-sheet px-[max(6vw,28px)] pb-20 pt-8 text-paper/90">
+        <p>© {new Date().getFullYear()} Aman Chhetri</p>
+        <p>Three inks on black stock. Set in Archivo and Martian Mono.</p>
+      </footer>
+    </>
   );
 }
-
-export default SectionWrapper(Contact, 'contact');
