@@ -6,6 +6,11 @@ import {
   mentorstudents,
 } from '../assets';
 
+export const RESUME = {
+  href: '/Aman_Chhetri_Resume_2026.pdf',
+  file: 'Aman_Chhetri_Resume_2026.pdf',
+};
+
 export const navLinks = [
   {
     id: 'about',
@@ -22,48 +27,48 @@ export const navLinks = [
 ];
 
 const services = [
-  { title: 'Frontend', note: 'React, Next.js, Redux, TypeScript' },
-  { title: 'Backend', note: 'Node.js, REST APIs, PostgreSQL, MongoDB' },
-  { title: 'UI/UX', note: 'Figma through to production' },
-  { title: 'AI products', note: 'AI-powered tools, including video generation' },
+  { title: 'Frontend', note: 'React, TypeScript, Next.js, Redux Toolkit, TanStack Query' },
+  { title: 'Backend', note: 'Node.js, Express, PostgreSQL, Redis, WebSockets' },
+  { title: 'AI products', note: 'LLM agents and generative video pipelines' },
+  { title: 'Geospatial', note: 'Deck.gl, Google Maps API, tile-based rendering' },
 ];
 
 const technologies = [
   {
-    name: 'HTML',
+    name: 'JavaScript',
   },
   {
-    name: 'CSS',
+    name: 'TypeScript',
   },
   {
-    name: 'JavaScript',
+    name: 'React',
   },
   {
-    name: 'TypeScript',
+    name: 'Next.js',
   },
   {
-    name: 'React',
+    name: 'Redux Toolkit',
   },
   {
-    name: 'Redux',
+    name: 'TanStack Query',
   },
   {
-    name: 'Tailwind',
+    name: 'Tailwind',
   },
   {
-    name: 'Node.js',
+    name: 'Node.js',
   },
   {
-    name: 'PostgreSQL',
+    name: 'PostgreSQL',
   },
   {
-    name: 'Git',
+    name: 'Redis',
   },
   {
-    name: 'Figma',
+    name: 'Deck.gl',
   },
   {
-    name: 'MongoDB',
+    name: 'Docker',
   },
 ];
 
@@ -74,17 +79,17 @@ const experiences = [
     date: 'Aug 2020 - Dec 2021',
   },
   {
-    title: 'Software Engineer',
+    title: 'Software Engineer (Frontend)',
     company_name: 'Tark Technologies',
     date: 'Jan 2022 - Dec 2022',
   },
   {
     title: 'Frontend Developer',
     company_name: 'Lepton Software',
-    date: 'Feb 2023 - Oct 2025',
+    date: 'Feb 2023 - Nov 2025',
   },
   {
-    title: 'Frontend Developer',
+    title: 'Full-Stack Engineer, Bullet',
     company_name: 'Zee Entertainment Enterprises Limited',
     date: 'Dec 2025 - Present',
   },

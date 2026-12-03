@@ -32,7 +32,7 @@ function PrintLine({ text, last }) {
 }
 
 const FACTS = [
-  { n: '5', label: 'years' },
+  { n: '6', label: 'years' },
   { n: '4', label: 'companies' },
   { n: '5', label: 'live projects' },
   { n: '12', label: 'tools' },
@@ -48,7 +48,7 @@ function Ticker() {
   return (
     <div ref={ref} data-tone="dark" className="relative overflow-hidden bg-sheet pb-[9vh]">
       <HalftoneEdge ink="var(--violet)" />
-      <p className="sr-only">Five years, four companies, five live projects, twelve tools.</p>
+      <p className="sr-only">Six years, four companies, five live projects, twelve tools.</p>
       <motion.div
         aria-hidden="true"
         className="display flex w-max items-center gap-[4vw] whitespace-nowrap pt-[7vh] text-[clamp(4rem,15vw,17rem)]"
@@ -89,13 +89,13 @@ export default function About() {
         <div className="relative mt-[12vh] grid gap-x-10 gap-y-14 md:grid-cols-12">
           <div className="space-y-5 text-[1.05rem] leading-[1.6] md:col-span-6">
             <p className="max-w-[62ch]">
-              I build responsive web applications in JavaScript and TypeScript with React, Next.js and Redux,
-              styled with Tailwind CSS or Material UI and animated with Framer Motion.
+              I&apos;m a full-stack engineer with six years of building scalable web applications and AI-powered
+              products, mostly in React, TypeScript and Node.js, with PostgreSQL and Redis behind them.
             </p>
             <p className="max-w-[62ch]">
-              I work AI-first: I use AI tools to ship faster and cleaner, and I build with AI too, including video
-              generation products. I&apos;ve also built interactive maps with Deck GL and the Google Maps API, and
-              data-heavy interfaces on REST APIs.
+              At Bullet, Zee Entertainment, I build Trinetra AI, an AI filmmaking studio: a conversational LLM agent,
+              a script-to-screen video pipeline and generation studios across 14 model providers. Before that I
+              built multi-tenant platforms and geospatial visualization with Deck.gl and the Google Maps API.
             </p>
           </div>
 

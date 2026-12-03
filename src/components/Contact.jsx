@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { RESUME } from '../constants';
 import { useReducedMotionPref } from '../lib/lenisContext';
 import { BallsView } from '../three/objects';
 import { Arrow, HalftoneEdge } from './marks';
@@ -62,6 +63,15 @@ export default function Contact() {
         </a>
 
         <ul className="mt-[7vh] flex flex-wrap gap-3">
+          <li>
+            <a
+              href={RESUME.href}
+              download={RESUME.file}
+              className="mark inline-flex items-center gap-2 border-2 border-sheet bg-sheet px-4 py-3 font-bold text-pink transition-colors duration-200 hover:bg-transparent hover:text-sheet">
+              Download resume
+              <Arrow className="h-4 w-4 rotate-90" />
+            </a>
+          </li>
           {SOCIALS.map((s) => (
             <li key={s.name}>
               <a

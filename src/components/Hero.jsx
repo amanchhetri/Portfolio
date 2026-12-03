@@ -7,6 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
+import { RESUME } from '../constants';
 import { useReducedMotionPref } from '../lib/lenisContext';
 import { HeroView } from '../three/objects';
 import { Arrow, Check, HalftoneEdge } from './marks';
@@ -112,7 +113,7 @@ export default function Hero() {
           <div className="relative w-fit">
             <h1 className={`display outline-type relative text-paper ${NAME_SIZE}`}>
               <Name />
-              <span className="sr-only"> Chhetri, frontend developer</span>
+              <span className="sr-only"> Chhetri, full-stack engineer</span>
             </h1>
             {PLATES.map((plate) => (
               <Plate key={plate.ink} plate={plate} reg={reg} mx={mx} my={my} />
@@ -131,16 +132,25 @@ export default function Hero() {
         <motion.div
           className="absolute bottom-[10vh] left-[max(6vw,28px)] z-10 w-[min(78vw,30rem)] border-2 border-paper bg-sheet p-5 shadow-[10px_10px_0_var(--teal)] md:p-7"
           style={{ y: slipY, rotate: slipRotate, opacity: slipOpacity }}>
-          <p className="display text-[clamp(1.5rem,2.7vw,2.5rem)]">Frontend developer.</p>
+          <p className="display text-[clamp(1.5rem,2.7vw,2.5rem)]">Full-stack engineer.</p>
           <p className="mt-4 max-w-[38ch] text-[0.95rem] text-paper/85">
-            Five years of shipped product at Zee, Lepton Maps and Tark. Scroll to pull the plates into register.
+            Six years of shipped web and AI product at Zee, Lepton and Tark. Scroll to pull the plates into register.
           </p>
-          <a
-            href="#work"
-            className="mark mt-5 inline-flex items-center gap-2 bg-teal px-4 py-3 font-bold text-sheet transition-colors duration-200 hover:bg-paper">
-            See the work
-            <Arrow className="h-4 w-4 rotate-90" />
-          </a>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href="#work"
+              className="mark inline-flex items-center gap-2 border-2 border-teal bg-teal px-4 py-3 font-bold text-sheet transition-colors duration-200 hover:border-paper hover:bg-paper">
+              See the work
+              <Arrow className="h-4 w-4 rotate-90" />
+            </a>
+            <a
+              href={RESUME.href}
+              download={RESUME.file}
+              className="mark inline-flex items-center gap-2 border-2 border-paper px-4 py-3 font-bold text-paper transition-colors duration-200 hover:bg-paper hover:text-sheet">
+              Resume
+              <Arrow className="h-4 w-4 rotate-90" />
+            </a>
+          </div>
         </motion.div>
 
         <motion.p
