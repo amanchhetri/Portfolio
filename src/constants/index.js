@@ -4,6 +4,7 @@ import {
   leptonmaps,
   cryptosky,
   mentorstudents,
+  beatlab,
 } from '../assets';
 
 export const RESUME = {
@@ -96,6 +97,29 @@ const experiences = [
 ];
 
 const projects = [
+  {
+    id: 'project-7',
+    name: 'BeatLab',
+    description:
+      'A mini DAW in the browser: step sequencer, piano roll, playlist arranger, genre presets and WAV export. No install.',
+    tags: [
+      {
+        name: 'react',
+        color: 'blue-text-gradient',
+      },
+      {
+        name: 'typescript',
+        color: 'green-text-gradient',
+      },
+      {
+        name: 'tonejs',
+        color: 'pink-text-gradient',
+      },
+    ],
+    image: beatlab,
+    repo: 'https://github.com/amanchhetri/beatlab',
+    demo: 'https://beatlab-eight.vercel.app/',
+  },
   {
     id: 'project-5',
     name: 'Lepton Maps',

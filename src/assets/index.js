@@ -28,6 +28,7 @@ import kelhel from './company/kelhel.webp';
 import microverse from './company/microverse.webp';
 
 import cryptosky from './projects/cryptosky.webp';
+import beatlab from './projects/beatlab.webp';
 import leptonmaps from './projects/leptonmaps.webp';
 import pictureyard from './projects/pictureyard.webp';
 import soundboard from './projects/soundboard.webp';
@@ -61,6 +62,7 @@ export {
   kelhel,
   microverse,
   cryptosky,
+  beatlab,
   leptonmaps,
   pictureyard,
   soundboard,
