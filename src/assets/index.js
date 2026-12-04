@@ -29,6 +29,7 @@ import microverse from './company/microverse.webp';
 
 import cryptosky from './projects/cryptosky.webp';
 import beatlab from './projects/beatlab.webp';
+import fireseason from './projects/fireseason.webp';
 import leptonmaps from './projects/leptonmaps.webp';
 import pictureyard from './projects/pictureyard.webp';
 import soundboard from './projects/soundboard.webp';
@@ -63,6 +64,7 @@ export {
   microverse,
   cryptosky,
   beatlab,
+  fireseason,
   leptonmaps,
   pictureyard,
   soundboard,
