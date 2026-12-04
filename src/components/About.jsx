@@ -34,7 +34,7 @@ function PrintLine({ text, last }) {
 const FACTS = [
   { n: '6', label: 'years' },
   { n: '4', label: 'companies' },
-  { n: '6', label: 'live projects' },
+  { n: '2', label: 'live projects' },
   { n: '12', label: 'tools' },
 ];
 
@@ -48,7 +48,7 @@ function Ticker() {
   return (
     <div ref={ref} data-tone="dark" className="relative overflow-hidden bg-sheet pb-[9vh]">
       <HalftoneEdge ink="var(--violet)" />
-      <p className="sr-only">Six years, four companies, six live projects, twelve tools.</p>
+      <p className="sr-only">Six years, four companies, two live projects, twelve tools.</p>
       <motion.div
         aria-hidden="true"
         className="display flex w-max items-center gap-[4vw] whitespace-nowrap pt-[7vh] text-[clamp(4rem,15vw,17rem)]"
