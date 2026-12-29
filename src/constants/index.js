@@ -1,4 +1,4 @@
-import { beatlab, fireseason } from '../assets';
+import { beatlab, fireseason, lastearth } from '../assets';
 
 export const RESUME = {
   href: '/Aman_Chhetri_Resume_2026.pdf',
@@ -90,6 +90,30 @@ const experiences = [
 ];
 
 const projects = [
+  {
+    id: 'project-9',
+    name: 'Last Earth',
+    description:
+      'Two Earths on a collision course, one shared vote: save yours or sacrifice it. Then watch the collision play out live in 3D.',
+    tags: [
+      {
+        name: 'nextjs',
+        color: 'blue-text-gradient',
+      },
+      {
+        name: 'threejs',
+        color: 'green-text-gradient',
+      },
+      {
+        name: 'glsl',
+        color: 'pink-text-gradient',
+      },
+    ],
+    image: lastearth,
+    // The code is private, so this points at the profile and no Code button shows.
+    repo: 'https://github.com/amanchhetri',
+    demo: 'https://last-earth-friends.vercel.app/solo',
+  },
   {
     id: 'project-8',
     name: 'Fire Season',
